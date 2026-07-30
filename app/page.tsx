@@ -41,7 +41,7 @@ export default function Home() {
   }
 
   return (
-    <div className="relative max-w-7xl mx-auto border-x border-border mt-16 md:mt-12">
+    <div className="relative max-w-6xl mx-auto border-x border-border mt-16 md:mt-12">
 
       {/* ─── Hero Section ─── */}
       <section id="hero" className="relative overflow-hidden border-t border-b border-border">
