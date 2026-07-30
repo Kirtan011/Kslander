@@ -97,15 +97,17 @@ export default function Home() {
                   </a>
                 ))}
                 <a
-                  href={`mailto:${personal.email}`}
+                  href="/Kirtan_Suthar_Resume.pdf"
+                  download
                   className="group flex items-center justify-between min-h-[4rem] bg-primary text-primary-foreground text-xs font-bold uppercase tracking-widest hover:brightness-110 transition-all duration-200"
                 >
-                  <span className="px-6">LET'S TALK</span>
+                  <span className="px-6">DOWNLOAD RESUME</span>
                   <span className="h-[4rem] w-px bg-primary-foreground/20" />
                   <span className="px-5 flex items-center justify-center">
-                    <svg className="w-4 h-4 text-primary-foreground transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
-                      <line x1="5" y1="12" x2="19" y2="12"></line>
-                      <polyline points="12 5 19 12 12 19"></polyline>
+                    <svg className="w-4 h-4 text-primary-foreground transition-transform group-hover:translate-y-1" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="7 10 12 15 17 10"></polyline>
+                      <line x1="12" y1="15" x2="12" y2="3"></line>
                     </svg>
                   </span>
                 </a>
