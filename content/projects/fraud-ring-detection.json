@@ -1,0 +1,15 @@
+{
+  "id": "fraud-ring-detection",
+  "title": "Fraud Ring Detection Platform",
+  "tagline": "Visual graph investigation tool for uncovering hidden fraud networks in milliseconds",
+  "description": "Developed a visual investigation platform that uncovers hidden fraud networks within milliseconds using multi-hop Cypher graph traversals across a 3,000+ node dataset. Integrated an AI detective (Llama 3) to parse raw graph JSON into hallucination-free fraud explanations in 800ms, paired with a Next.js dashboard rendering 100-node interactive networks at 60fps—cutting manual investigation time by 80%.",
+  "techStack": ["Next.js", "TypeScript", "CognoDB (Neo4j)", "Cypher", "Groq", "Vercel AI SDK"],
+  "highlights": [
+    "Multi-hop Cypher graph traversals across 3,000+ nodes in milliseconds",
+    "AI detective (Llama 3) generating hallucination-free fraud explanations in 800ms",
+    "60fps interactive 100-node network dashboard cutting investigation time by 80%"
+  ],
+  "liveUrl": "#",
+  "githubUrl": "https://github.com/Kirtan011"
+}
+
