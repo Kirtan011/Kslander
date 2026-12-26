@@ -1,7 +1,7 @@
 {
   "Languages": ["JavaScript (ES6+)", "TypeScript", "Python", "HTML5", "CSS3"],
-  "Frontend": ["React.js", "Next.js", "Tailwind CSS", "UI-Frameworks"],
-  "Backend": ["Node.js", "Express.js", "NestJS", "Flask", "REST APIs"],
+  "Frontend": ["React.js", "Zustand", "Next.js", "Tailwind CSS", "UI Frameworks"],
+  "Backend": ["Node.js", "Express.js", "Nest.js", "Django", "Flask", "REST APIs"],
   "Databases": ["MongoDB", "PostgreSQL"],
-  "Tools": ["Git", "GitHub", "Postman", "Vercel", "Render", "Socket.IO"]
+  "Tools & Platforms": ["Git", "GitHub", "Postman", "Vercel", "Render", "Socket.IO"]
 }
