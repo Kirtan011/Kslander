@@ -3,6 +3,7 @@ import path from "path"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { ProjectCard } from "@/components/project-card"
 import { ExperienceItem } from "@/components/experience-item"
+import { SkillGraph } from "@/components/skill-graph"
 import { User, ArrowUpRight, MapPin, Mail, Phone } from "lucide-react"
 
 // Helper function to read JSON files from the /content directory
@@ -171,7 +172,7 @@ export default function Home() {
 
       {/* ─── Projects Section ─── */}
       <section id="projects" className="relative overflow-hidden border-b border-border">
-        <div className="px-6 py-10 md:px-12 md:py-16">
+        <div className="px-6 py-8 md:px-12 md:py-10">
           <BlurFade delay={0.1}>
             <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-3">Portfolio</p>
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Featured Projects</h2>
@@ -202,41 +203,16 @@ export default function Home() {
 
       {/* ─── Skills Section ─── */}
       <section id="skills" className="relative overflow-hidden border-b border-border">
-        <div className="px-6 py-10 md:px-12 md:py-16">
+        <div className="px-6 py-8 md:px-12 md:py-10">
           <BlurFade delay={0.1}>
             <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-3">Toolkit</p>
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Skills & Technologies</h2>
           </BlurFade>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-          {Object.entries(skills as Record<string, string[]>).map(([category, items], index: number) => {
-            const borderClasses = `
-              border-t border-border
-              ${index % 3 !== 2 ? "lg:border-r" : "lg:border-r-0"}
-              ${index % 2 === 0 ? "sm:border-r lg:sm:border-r-0" : "sm:border-r-0"}
-            `.replace(/\s+/g, ' ').trim();
-
-            return (
-              <BlurFade key={category} delay={0.2 + index * 0.1}>
-                <div className={`group ${borderClasses} px-6 py-8 md:px-10 space-y-4 hover:bg-secondary/20 transition-all duration-300 h-full`}>
-                  <h3 className="font-semibold text-sm uppercase tracking-widest text-muted-foreground group-hover:text-primary transition-colors">{category}</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {items.map((skill: string) => (
-                      <span
-                        key={skill}
-                        className="inline-flex items-center bg-secondary/50 border border-border/40 px-2.5 py-1 text-xs font-medium text-secondary-foreground hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-colors"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </BlurFade>
-            )
-          })}
-          {/* Complete the grid borders dynamically */}
-          <div className="hidden lg:block border-t border-border" />
-          <div className="hidden sm:block lg:hidden border-t border-border" />
+        <div className="border-t border-border">
+          <BlurFade delay={0.2}>
+            <SkillGraph skills={skills} rootLabel={personal.name.split(" ")[0]} />
+          </BlurFade>
         </div>
       </section>
 
