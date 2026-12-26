@@ -86,8 +86,7 @@ export function SkillGraph({ skills, rootLabel = "Skills" }: SkillGraphProps) {
 
       const leaves = items.map((label, leafIdx) => {
         const angle = items.length === 1 ? catAngle : leafStart + leafIdx * leafStep
-        // Alternate radius slightly for dense sectors so labels don't collide
-        const r = leafRadius + (leafIdx % 2 === 0 ? 0 : 28)
+        const r = leafRadius
         const lx = Math.cos(angle) * r
         const ly = Math.sin(angle) * r
 
@@ -216,6 +215,14 @@ export function SkillGraph({ skills, rootLabel = "Skills" }: SkillGraphProps) {
             Skill graph: {categories.map(([c]) => c).join(", ")}
           </title>
 
+          <defs>
+            <radialGradient id="root-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="var(--foreground)" stopOpacity="0.25" />
+              <stop offset="70%" stopColor="var(--foreground)" stopOpacity="0.06" />
+              <stop offset="100%" stopColor="var(--foreground)" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+
           <g transform={`rotate(${rotation})`}>
 
           {/* Links */}
@@ -264,18 +271,36 @@ export function SkillGraph({ skills, rootLabel = "Skills" }: SkillGraphProps) {
           <g className="nodes">
             {/* Root node */}
             <g className="cursor-pointer" onClick={() => setActiveCategory(null)}>
+              <circle r={42} cx={0} cy={0} fill="url(#root-glow)" />
+              <circle
+                r={33}
+                cx={0}
+                cy={0}
+                fill="none"
+                className="stroke-foreground/45"
+                strokeWidth={1}
+                strokeDasharray="3 4"
+              />
               <circle
                 r={26}
                 cx={0}
                 cy={0}
-                className="fill-background stroke-primary"
+                className="fill-background stroke-foreground"
                 strokeWidth={2}
+              />
+              <circle
+                r={22}
+                cx={0}
+                cy={0}
+                fill="none"
+                className="stroke-foreground/30"
+                strokeWidth={1}
               />
               <text
                 textAnchor="middle"
                 dy=".35em"
                 transform={`rotate(${-rotation})`}
-                className="fill-foreground text-[12px] font-semibold tracking-wide"
+                className="fill-foreground text-[11px] font-bold uppercase tracking-widest"
               >
                 {rootLabel}
               </text>
