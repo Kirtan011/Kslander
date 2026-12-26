@@ -48,7 +48,9 @@ export function Footer() {
               GitHub <ArrowUpRight className="h-3 w-3" />
             </a>
             <a
-              href="#"
+              href="https://www.linkedin.com/in/kirtan-suthar-479940264/"
+              target="_blank"
+              rel="noreferrer"
               className="hover:text-primary transition-colors w-fit inline-flex items-center gap-1"
             >
               LinkedIn <ArrowUpRight className="h-3 w-3" />
